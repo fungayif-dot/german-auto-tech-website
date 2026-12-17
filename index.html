@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>German Auto Tech | BMW, Mercedes-Benz, Audi, VW and Porsche specialists</title>
+<meta name="description" content="BMW, Mercedes-Benz, Audi, VW and Porsche specialists in Midrand and Harare. Dealer-level diagnostics, servicing and repairs with genuine parts. Get a quote.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+[{"@context":"https://schema.org","@type":"AutoRepair","name":"German Auto Tech Midrand","image":"logo.png","telephone":"+27640556478","email":"gemanautotech@gmail.com","address":{"@type":"PostalAddress","streetAddress":"164 Allan Road, Glen Austin","addressLocality":"Midrand","addressRegion":"Gauteng","addressCountry":"ZA"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"07:00","closes":"18:00"}]},
+{"@context":"https://schema.org","@type":"AutoRepair","name":"German Auto Tech Harare","image":"logo.png","telephone":"+263785196829","email":"gemanautotech@gmail.com","address":{"@type":"PostalAddress","streetAddress":"66b Kilwining Road, Hatfield","addressLocality":"Harare","addressCountry":"ZW"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"07:00","closes":"18:00"}]}]
+</script>
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#071a3a);--ink:light-dark(#0b1d3d,#eef3fb);--soft:light-dark(#4a5a76,#b5c3da);
+--navy:#0b2d63;--navy2:#071d44;--pale:light-dark(#eef3fa,#0d2650);--line:light-dark(#d9e2ef,#1c3a6b);
+--red:#d7262c;--card:light-dark(#ffffff,#0b2350)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,Inter,sans-serif;line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(32px,4.6vw,52px);font-weight:800}
+h2{font-size:clamp(26px,3.2vw,40px);font-weight:800}
+h3{font-size:19px;font-weight:700}
+p{margin:0 0 1em;max-width:68ch}
+a{color:inherit}
+img{max-width:100%;display:block}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:18px;color:var(--soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:8px;font:600 16px Inter,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer}
+.btn.red{background:var(--red);color:#fff}
+.btn.red:hover{background:#b81e23}
+.btn.ghost{border-color:currentColor}
+.btn:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #4d8dff;outline-offset:2px}
+svg.i{width:22px;height:22px;flex:none}
+
+/* top strip + nav */
+.strip{background:var(--navy2);color:#cfdaf0;font-size:14px;padding:6px max(5vw,16px)}
+.strip .wrap{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;justify-content:space-between}
+.strip label{display:flex;gap:8px;align-items:center}
+.strip select{font:inherit;font-size:14px;background:transparent;color:#fff;border:1px solid #3a5687;border-radius:6px;padding:4px 8px;min-height:32px}
+.strip select option{color:#000}
+nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 18px Montserrat,sans-serif;color:var(--ink);white-space:nowrap}
+.brand img{width:42px;height:auto;border-radius:6px;background:#fff}
+.links{display:flex;gap:22px;margin:0 auto;font-weight:500}
+.links a{text-decoration:none;color:var(--soft)}
+.links a:hover{color:var(--ink)}
+.navr{display:flex;gap:14px;align-items:center;margin-left:auto}
+.navr .tel{font-weight:600;text-decoration:none;white-space:nowrap}
+@media(max-width:1000px){.links{display:none}}
+@media(max-width:640px){.navr .tel{display:none}.navr .btn{padding:0 14px;min-height:44px}}
+
+/* hero */
+.hero{background:linear-gradient(180deg,var(--pale),var(--bg));padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0 14px}
+.hero .note{font-size:15px;color:var(--soft)}
+.show{margin:0;background:#fff;border-radius:18px;padding:clamp(12px,2vw,24px);box-shadow:0 24px 50px -24px rgba(7,29,68,.45)}
+.show img{width:100%}
+.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:28px;padding-bottom:8px}
+.gal figure{flex:0 0 clamp(220px,28vw,320px);margin:0;scroll-snap-align:start}
+.gal img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px}
+.gal figcaption{font-size:14px;color:var(--soft);margin-top:6px}
+.galnav{display:flex;gap:10px;margin-top:12px}
+.galnav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
+.team{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-bottom:36px}
+.team img{border-radius:14px;width:100%;aspect-ratio:4/3;object-fit:cover}
+@media(max-width:820px){.team{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.trust{background:var(--navy);color:#fff;margin-top:clamp(32px,5vw,64px);padding:18px max(5vw,16px)}
+.trust .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.trust div{display:flex;gap:10px;align-items:center;font-weight:600;font-size:15px}
+@media(max-width:820px){.trust .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* brands */
+.brands{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:28px}
+.brands article{border:1px solid var(--line);border-radius:12px;padding:20px;background:var(--card);transition:border-color .2s,transform .2s}
+.brands article:hover{border-color:var(--navy);transform:translateY(-3px)}
+.brands b{display:block;font:800 20px Montserrat,sans-serif;margin-bottom:8px;color:var(--ink)}
+.brands p{font-size:15px;color:var(--soft);margin:0}
+@media(max-width:1000px){.brands{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.brands{grid-template-columns:minmax(0,1fr)}}
+
+/* services */
+.svc{background:var(--pale)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.grid3 article{background:var(--card);border-radius:14px;padding:24px;border:1px solid var(--line)}
+.grid3 .ic{width:48px;height:48px;border-radius:10px;background:var(--navy);color:#fff;display:grid;place-items:center;margin-bottom:14px}
+.grid3 .ic svg{width:26px;height:26px}
+.grid3 p{color:var(--soft);margin:0;font-size:15.5px}
+@media(max-width:900px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid3{grid-template-columns:minmax(0,1fr)}}
+
+/* why */
+.why{background:var(--navy);color:#fff}
+.why .lead{color:#c3d0ea}
+.why .grid3 article{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16)}
+.why .grid3 p{color:#d5def0}
+.why .grid3 .ic{background:var(--red)}
+
+/* reviews */
+.rev{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.rev div{border:2px dashed var(--line);border-radius:14px;padding:24px;color:var(--soft);min-height:150px}
+.rev b{display:block;color:var(--ink);margin-bottom:6px}
+@media(max-width:820px){.rev{grid-template-columns:minmax(0,1fr)}}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:28px 0;counter-reset:s}
+.steps li{list-style:none;background:var(--pale);border-radius:14px;padding:24px;counter-increment:s;position:relative}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;font:800 18px Montserrat,sans-serif;margin-bottom:14px}
+.steps p{margin:0;color:var(--soft)}
+.steps{padding:0}
+@media(max-width:820px){.steps{grid-template-columns:minmax(0,1fr)}}
+
+/* quote */
+.quote{background:var(--pale)}
+.quote .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:start}
+form{background:var(--card);border-radius:16px;padding:clamp(18px,3vw,32px);border:1px solid var(--line);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+form .full{grid-column:1/-1}
+label.f{display:grid;gap:6px;font-weight:600;font-size:15px}
+label.f small{font-weight:400;color:var(--soft)}
+input,select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px;min-height:48px;width:100%}
+textarea{min-height:110px;resize:vertical}
+#done{display:none;grid-column:1/-1;background:var(--pale);border-radius:10px;padding:16px}
+#done.on{display:block}
+@media(max-width:820px){.quote .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){form{grid-template-columns:minmax(0,1fr)}}
+.contact li{list-style:none;display:flex;gap:10px;margin-bottom:10px}
+.contact{padding:0;margin:20px 0}
+
+/* footer */
+footer{background:var(--navy2);color:#cfdaf0;padding-bottom:110px}
+footer .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+footer h3{color:#fff}
+footer p{margin:0 0 6px}
+footer a{color:#fff}
+.legal{border-top:1px solid #1f3a6b;margin-top:32px;padding-top:18px;font-size:14px}
+@media(max-width:820px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:821px){footer{padding-bottom:40px}}
+
+/* mobile bar */
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--navy2);padding:8px max(8px,env(safe-area-inset-left)) max(8px,env(safe-area-inset-bottom));gap:8px}
+.mbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;border-radius:8px;color:#fff;text-decoration:none;font-size:13px;font-weight:600;background:rgba(255,255,255,.08)}
+.mbar a.q{background:var(--red)}
+@media(max-width:820px){.mbar{display:grid}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.brands article{transition:none}.brands article:hover{transform:none}}
+</style>
+</head>
+<body>
+
+<div class="strip"><div class="wrap">
+  <span>Mon to Fri 07:00 to 18:00 · Closed Sundays</span>
+  <label for="branch">Your branch
+    <select id="branch"><option value="za">Midrand, South Africa</option><option value="zw">Harare, Zimbabwe</option></select>
+  </label>
+</div></div>
+
+<nav><div class="wrap">
+  <a class="brand" href="#top"><img src="logo.png" alt="German Auto Tech shield logo">German Auto Tech</a>
+  <div class="links"><a href="#services">Services</a><a href="#brands">Brands</a><a href="#services">Diagnostics</a><a href="#workshop">Workshop</a><a href="#why">About</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a></div>
+  <div class="navr"><a class="tel js-tel" href="tel:+27640556478">+27 64 055 6478</a><a class="btn red" href="#quote">Book a Service</a></div>
+</div></nav>
+
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Dealership-level care for your German car, without the dealership price tag.</h1>
+      <p class="lead">Specialist servicing, diagnostics and repairs for BMW, Mercedes-Benz, Audi, Volkswagen and Porsche in Midrand and Harare. Factory-grade diagnostic tools, genuine parts, and a quote you approve before we start.</p>
+      <div class="cta">
+        <a class="btn red" href="#quote">Get a Free Quote</a>
+        <a class="btn ghost js-wa" href="https://wa.me/27640556478">WhatsApp Us Now</a>
+      </div>
+      <p class="note">Broken down or warning light on? WhatsApp us a photo and we'll tell you what it means.</p>
+    </div>
+    <figure class="show"><img src="cars.webp" alt="Three German premium sedans side by side" width="560" height="140"></figure>
+  </div>
+  <div class="trust"><div class="wrap">
+    <div><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/></svg>Genuine OEM parts</div>
+    <div><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M7 10h3l2-3 2 5 1-2h2"/></svg>Dealer-grade diagnostics</div>
+    <div><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Midrand and Harare</div>
+    <div><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 10h8"/></svg>Quotes approved by you</div>
+  </div></div>
+</header>
+
+<section class="band" id="brands"><div class="wrap">
+  <h2>German car specialists in Midrand and Harare</h2>
+  <p class="lead">We work only on German vehicles, so we know their weak spots, their service schedules and the parts they need.</p>
+  <div class="brands" id="brandGrid"></div>
+</div></section>
+
+<section class="band svc" id="services"><div class="wrap">
+  <h2>Everything your German car needs, under one roof</h2>
+  <div class="grid3" id="svcGrid"></div>
+</div></section>
+
+<section class="band" id="workshop"><div class="wrap">
+  <h2>Inside our workshop</h2>
+  <p class="lead">Real work from our own bays: engine rebuilds, timing jobs and fault finding on German cars.</p>
+  <div class="gal" id="gal">
+    <figure><img src="engine-bmw.webp" alt="BMW engine on a stand beside the car" loading="lazy"><figcaption>BMW engine out for a full rebuild</figcaption></figure>
+    <figure><img src="rebuild.webp" alt="Technician assembling an engine block" loading="lazy"><figcaption>Precision assembly by our technicians</figcaption></figure>
+    <figure><img src="block.webp" alt="Freshly machined engine block with pistons fitted" loading="lazy"><figcaption>Engine block ready for reassembly</figcaption></figure>
+    <figure><img src="engine-stand.webp" alt="Mercedes-Benz engine on a stand in the workshop" loading="lazy"><figcaption>Mercedes-Benz engine repair</figcaption></figure>
+    <figure><img src="workshop.webp" alt="Covered workshop bays with cars being serviced" loading="lazy"><figcaption>Our covered service bays</figcaption></figure>
+  </div>
+  <div class="galnav"><button type="button" id="gp" aria-label="Previous photos">&#8592;</button><button type="button" id="gn" aria-label="Next photos">&#8594;</button></div>
+</div></section>
+
+<section class="band why" id="why"><div class="wrap">
+  <div class="team">
+    <div>
+      <h2>Why German car owners choose us over the dealership</h2>
+      <p class="lead">Dealer-level skill, honest pricing, and a team that knows German cars inside out.</p>
+    </div>
+    <img src="team.webp" alt="The German Auto Tech team standing in front of the workshop" loading="lazy">
+  </div>
+  <div class="grid3" id="whyGrid"></div>
+</div></section>
+
+<section class="band" id="reviews"><div class="wrap">
+  <h2>Trusted by German car owners in Midrand and Harare</h2>
+  <p class="lead">Don't take our word for it. Here's what our customers say on Google.</p>
+  <div class="rev">
+    <div><b>Google review</b>A real customer review goes here once we link your Google Business profile.</div>
+    <div><b>Google review</b>Best picks mention honest pricing, a fault other workshops couldn't fix, or quick turnaround.</div>
+    <div><b>Google review</b>Each card shows the first name, star rating, car and a short quote.</div>
+  </div>
+</div></section>
+
+<section class="band" id="how" style="padding-top:0"><div class="wrap">
+  <h2>Booking takes three simple steps</h2>
+  <ol class="steps">
+    <li><h3>Tell us about your car</h3><p>Share the make, model, year and registration or VIN, and what's going on.</p></li>
+    <li><h3>Get a clear quote</h3><p>We send an itemised estimate with no hidden costs.</p></li>
+    <li><h3>Drop off and drive away confident</h3><p>We fix it right, keep you updated, and back the work with our warranty.</p></li>
+  </ol>
+  <a class="btn red" href="#quote">Start My Quote</a>
+</div></section>
+
+<section class="band quote" id="quote"><div class="wrap">
+  <div>
+    <h2>Get your free quote</h2>
+    <p class="lead">Fill in the details and your request opens in WhatsApp, ready to send to your nearest branch.</p>
+    <ul class="contact">
+      <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>Midrand: +27 64 055 6478</span></li>
+      <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>Harare: +263 785 196 829</span></li>
+      <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>gemanautotech@gmail.com</span></li>
+    </ul>
+  </div>
+  <form id="qf" novalidate>
+    <label class="f">Your name<input id="q-name" name="name" autocomplete="name" required></label>
+    <label class="f">Phone or WhatsApp number<input id="q-phone" name="phone" type="tel" autocomplete="tel" required></label>
+    <label class="f">Branch<select id="q-branch" name="branch"><option value="za">Midrand, South Africa</option><option value="zw">Harare, Zimbabwe</option></select></label>
+    <label class="f">Make, model and year<input id="q-car" name="car" placeholder="e.g. BMW 320i 2019" required></label>
+    <label class="f">VIN or registration <small>Optional. Helps us quote the exact parts faster.</small><input id="q-vin" name="vin"></label>
+    <label class="f">Service needed<select id="q-svc" name="service">
+      <option>Scheduled service</option><option>Warning light or diagnostics</option><option>Mechanical repair</option><option>Gearbox</option><option>Pre-purchase inspection</option><option>Parts only</option></select></label>
+    <label class="f full">Describe the issue<textarea id="q-msg" name="message" placeholder="What's happening? Any noises, warning lights or recent work?"></textarea></label>
+    <div class="full"><button class="btn red" type="submit">Send My Quote Request</button></div>
+    <div id="done" role="status"><b>Thanks! Your request is ready.</b><p style="margin:6px 0 10px">Tap below to send it to us on WhatsApp.</p><a class="btn red" id="waSend" href="#">Open WhatsApp to send</a></div>
+  </form>
+</div></section>
+
+<footer class="band" id="contact"><div class="wrap">
+  <div>
+    <a class="brand" href="#top" style="color:#fff;margin-bottom:12px"><img src="logo.png" alt="">German Auto Tech</a>
+    <p>Professional, reliable, trusted German car specialists.</p>
+    <p>Email: gemanautotech@gmail.com</p>
+    <p><a href="https://www.facebook.com/search/top?q=German%20Autotech">Facebook: German Autotech</a></p>
+  </div>
+  <div>
+    <h3>Midrand, South Africa</h3>
+    <p>164 Allan Road, Glen Austin, Midrand</p>
+    <p>Call or WhatsApp +27 64 055 6478</p>
+    <p>Mon to Fri 07:00 to 18:00 · Sun closed</p>
+    <p><a href="https://www.google.com/maps/search/?api=1&query=164%20Allan%20Road%2C%20Glen%20Austin%2C%20Midrand">Open in Google Maps</a></p>
+  </div>
+  <div>
+    <h3>Harare, Zimbabwe</h3>
+    <p>66b Kilwining Road, Hatfield, Harare</p>
+    <p>Call or WhatsApp +263 785 196 829</p>
+    <p>Mon to Fri 07:00 to 18:00 · Sun closed</p>
+    <p><a href="https://www.google.com/maps/search/?api=1&query=66b%20Kilwining%20Road%2C%20Hatfield%2C%20Harare">Open in Google Maps</a></p>
+  </div>
+</div>
+<div class="wrap legal">© 2026 German Auto Tech</div>
+</footer>
+
+<div class="mbar">
+  <a class="js-tel" href="tel:+27640556478"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Call</a>
+  <a class="js-wa" href="https://wa.me/27640556478"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/></svg>WhatsApp</a>
+  <a class="q" href="#quote"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/></svg>Get a quote</a>
+</div>
+
+<script>
+{
+const B={za:{tel:'+27640556478',show:'+27 64 055 6478',wa:'27640556478'},zw:{tel:'+263785196829',show:'+263 785 196 829',wa:'263785196829'}};
+const brands=[
+ ['BMW','Vanos, timing chain and cooling system experts. ISTA diagnostics for every series.'],
+ ['Mercedes-Benz','7G-Tronic and 9G-Tronic servicing, air suspension and Xentry fault finding.'],
+ ['Audi','S-Tronic and DSG gearbox specialists. Quattro, turbo and timing repairs.'],
+ ['Volkswagen','DSG mechatronic repairs, TSI timing chains and ODIS diagnostics.'],
+ ['Porsche','Major servicing and diagnostics for Cayenne, Macan and Panamera.']];
+const ic={
+ svc:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>',
+ diag:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M7 10h3l2-3 2 5 1-2h2"/>',
+ eng:'<path d="M4 10h3l2-3h6v3h3v3h2v4h-2v2h-5l-2-2H7v-3H4z"/>',
+ gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>',
+ susp:'<path d="M12 3v3M12 18v3M8 6h8M8 18h8M9 8l6 2-6 2 6 2-6 2"/>',
+ part:'<path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="m3 7 9 5 9-5M12 12v10"/>',
+ shield:'<path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/>',
+ cam:'<rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8 7l2-3h4l2 3"/>',
+ talk:'<path d="M4 5h16v11H8l-4 4z"/><circle cx="9" cy="10.5" r=".6"/><circle cx="12" cy="10.5" r=".6"/><circle cx="15" cy="10.5" r=".6"/>'};
+const svc=[
+ ['svc','Servicing',"Minor and major services to the manufacturer's schedule, so your motor plan and warranty stay intact."],
+ ['diag','Diagnostics',"Dealer-grade fault finding with ISTA, Xentry and ODIS. We find the real cause, so you don't pay for guesswork."],
+ ['eng','Engine repairs','Timing chains, oil leaks, turbochargers, overheating and full engine rebuilds.'],
+ ['gear','Gearbox','DSG, S-Tronic, ZF 8-speed and 7G-Tronic servicing, plus mechatronic and valve body repairs.'],
+ ['susp','Suspension and brakes','Air suspension, control arms, shocks and genuine brake pads and discs.'],
+ ['part','Genuine spares','OEM and genuine parts sourced for your exact chassis, fitted by us or supplied to you.']];
+const why=[
+ ['shield','Genuine parts only','We fit OEM and genuine parts made for your car. No cheap copies that fail early.'],
+ ['cam','You approve every cent','Before we start, you get photos or video of the problem and an itemised quote. Nothing extra without your OK.'],
+ ['talk','Talk to your technician','Speak directly to the specialist working on your car, not a call centre.']];
+const card=([k,h,p])=>`<article><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ic[k]}</svg></div><h3>${h}</h3><p>${p}</p></article>`;
+document.getElementById('brandGrid').innerHTML=brands.map(([b,p])=>`<article><b>${b}</b><p>${p}</p></article>`).join('');
+document.getElementById('svcGrid').innerHTML=svc.map(card).join('');
+document.getElementById('whyGrid').innerHTML=why.map(card).join('');
+
+const sel=document.getElementById('branch'),qb=document.getElementById('q-branch');
+function setBranch(v){
+  const b=B[v];
+  document.querySelectorAll('.js-tel').forEach(a=>{a.href='tel:'+b.tel;if(a.classList.contains('tel'))a.textContent=b.show});
+  document.querySelectorAll('.js-wa').forEach(a=>a.href='https://wa.me/'+b.wa);
+  sel.value=v;qb.value=v;
+  try{localStorage.setItem('gat-branch',v)}catch(e){}
+}
+let saved='za';try{saved=localStorage.getItem('gat-branch')||'za'}catch(e){}
+setBranch(B[saved]?saved:'za');
+sel.addEventListener('change',()=>setBranch(sel.value));
+qb.addEventListener('change',()=>setBranch(qb.value));
+
+const f=document.getElementById('qf');
+f.addEventListener('submit',e=>{
+  e.preventDefault();
+  const g=id=>document.getElementById(id).value.trim();
+  const miss=['q-name','q-phone','q-car'].filter(id=>!g(id));
+  if(miss.length){document.getElementById(miss[0]).focus();document.getElementById(miss[0]).setCustomValidity('Please fill this in');document.getElementById(miss[0]).reportValidity();return}
+  const msg=`Quote request\nName: ${g('q-name')}\nPhone: ${g('q-phone')}\nVehicle: ${g('q-car')}\nVIN/Reg: ${g('q-vin')||'-'}\nService: ${g('q-svc')}\nIssue: ${g('q-msg')||'-'}`;
+  document.getElementById('waSend').href='https://wa.me/'+B[g('q-branch')].wa+'?text='+encodeURIComponent(msg);
+  document.getElementById('done').classList.add('on');
+});
+const g=document.getElementById('gal');
+document.getElementById('gp').addEventListener('click',()=>g.scrollBy({left:-g.clientWidth*.8,behavior:'smooth'}));
+document.getElementById('gn').addEventListener('click',()=>g.scrollBy({left:g.clientWidth*.8,behavior:'smooth'}));
+g.tabIndex=0;g.addEventListener('keydown',e=>{if(e.key==='ArrowRight')g.scrollBy({left:200});if(e.key==='ArrowLeft')g.scrollBy({left:-200})});
+f.addEventListener('input',e=>{if(e.target.setCustomValidity)e.target.setCustomValidity('')});
+}
+</script>
+</body>
+</html>
