@@ -175,6 +175,8 @@ footer a{color:#fff}
 @media(max-width:820px){.mbar{display:grid}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.brands article{transition:none}.brands article:hover{transform:none}}
 </style>
+<!-- Visitor stats (GoatCounter: free, no cookies). Dashboard: https://germanautotech.goatcounter.com -->
+<script data-goatcounter="https://germanautotech.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 
@@ -316,6 +318,8 @@ footer a{color:#fff}
     <label class="f">VIN or registration <small>Optional. Helps us quote the exact parts faster.</small><input id="q-vin" name="vin"></label>
     <label class="f">Service needed<select id="q-svc" name="service">
       <option>Scheduled service</option><option>Warning light or diagnostics</option><option>Mechanical repair</option><option>Gearbox</option><option>Pre-purchase inspection</option><option>Parts only</option></select></label>
+    <label class="f full">How did you hear about us?<select id="q-src" name="source">
+      <option value="">Choose one</option><option>Google search</option><option>Google Maps</option><option>Facebook</option><option>Instagram or TikTok</option><option>Friend or family</option><option>WhatsApp status or group</option><option>Flyer or banner</option><option>Online directory</option><option>Drove past</option><option>Returning customer</option><option>Other</option></select></label>
     <label class="f full">Describe the issue<textarea id="q-msg" name="message" placeholder="What's happening? Any noises, warning lights or recent work?"></textarea></label>
     <div class="full"><button class="btn red" type="submit">Send My Quote Request</button></div>
     <div id="done" role="status"><b>Thanks! Your request is ready.</b><p style="margin:6px 0 10px">Tap below to send it to us on WhatsApp.</p><a class="btn red" id="waSend" href="#">Open WhatsApp to send</a></div>
@@ -391,11 +395,38 @@ document.getElementById('brandGrid').innerHTML=brands.map(([b,p])=>`<article><b>
 document.getElementById('svcGrid').innerHTML=svc.map(card).join('');
 document.getElementById('whyGrid').innerHTML=why.map(card).join('');
 
+// Where did this visitor come from? Remember the first source we saw.
+const SRC_NAMES={fb:'Facebook',facebook:'Facebook',ig:'Instagram or TikTok',instagram:'Instagram or TikTok',tiktok:'Instagram or TikTok',google:'Google search',gbp:'Google Maps',maps:'Google Maps',wa:'WhatsApp status or group',whatsapp:'WhatsApp status or group',flyer:'Flyer or banner',qr:'Flyer or banner',dir:'Online directory'};
+let src='';
+try{
+  const q=new URLSearchParams(location.search);
+  src=(q.get('src')||q.get('utm_source')||'').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,20);
+  if(!src&&document.referrer){const r=document.referrer;
+    if(/facebook\.|fb\.|messenger\./.test(r))src='facebook';else if(/instagram\./.test(r))src='instagram';else if(/tiktok\./.test(r))src='tiktok';
+    else if(/google\./.test(r))src='google';else if(!r.includes(location.host))src='other-site';}
+  const old=localStorage.getItem('gat-src');
+  if(old)src=old;else if(src)localStorage.setItem('gat-src',src);
+}catch(e){}
+const ref='Ref: WEB'+(src?'-'+src.toUpperCase():'');
+const qs=document.getElementById('q-src');
+if(SRC_NAMES[src])qs.value=SRC_NAMES[src];
+// Count button taps in the visitor stats (does nothing if stats are blocked).
+function track(name){try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:name,title:name,event:true})}catch(e){}}
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a');if(!a)return;
+  const br=sel.value==='zw'?'harare':'midrand';
+  if(a.href.startsWith('tel:'))track('call-'+br);
+  else if(a.id==='waSend')track('quote-form-sent-'+br);
+  else if(a.href.includes('wa.me/'))track('whatsapp-'+br);
+  else if(a.href.includes('facebook.com'))track('facebook-link');
+  else if(a.href.includes('google.com/maps'))track('directions-'+br);
+});
+
 const sel=document.getElementById('branch'),qb=document.getElementById('q-branch');
 function setBranch(v){
   const b=B[v];
   document.querySelectorAll('.js-tel').forEach(a=>{a.href='tel:'+b.tel;if(a.classList.contains('tel'))a.textContent=b.show});
-  document.querySelectorAll('.js-wa').forEach(a=>a.href='https://wa.me/'+b.wa+(a.dataset.text?'?text='+encodeURIComponent(a.dataset.text):''));
+  document.querySelectorAll('.js-wa').forEach(a=>a.href='https://wa.me/'+b.wa+'?text='+encodeURIComponent((a.dataset.text||"Hi German Auto Tech, I found you on your website. ")+'\n\n('+ref+')'));
   document.querySelectorAll('.js-show').forEach(e=>e.textContent=b.show);
   document.querySelectorAll('.js-addr').forEach(e=>e.textContent=b.addr);
   document.querySelectorAll('.js-map').forEach(a=>a.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(b.addr));
@@ -413,7 +444,7 @@ f.addEventListener('submit',e=>{
   const g=id=>document.getElementById(id).value.trim();
   const miss=['q-name','q-phone','q-car'].filter(id=>!g(id));
   if(miss.length){document.getElementById(miss[0]).focus();document.getElementById(miss[0]).setCustomValidity('Please fill this in');document.getElementById(miss[0]).reportValidity();return}
-  const msg=`Quote request\nName: ${g('q-name')}\nPhone: ${g('q-phone')}\nVehicle: ${g('q-car')}\nVIN/Reg: ${g('q-vin')||'-'}\nService: ${g('q-svc')}\nIssue: ${g('q-msg')||'-'}`;
+  const msg=`Quote request\nName: ${g('q-name')}\nPhone: ${g('q-phone')}\nVehicle: ${g('q-car')}\nVIN/Reg: ${g('q-vin')||'-'}\nService: ${g('q-svc')}\nIssue: ${g('q-msg')||'-'}\nHeard about us: ${g('q-src')||'-'}\n(${ref})`;
   document.getElementById('waSend').href='https://wa.me/'+B[g('q-branch')].wa+'?text='+encodeURIComponent(msg);
   document.getElementById('done').classList.add('on');
 });
