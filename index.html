@@ -6,6 +6,7 @@
 <title>German Auto Tech | BMW, Mercedes-Benz, Audi, VW and Porsche specialists</title>
 <meta name="description" content="BMW, Mercedes-Benz, Audi, VW and Porsche specialists in Midrand and Harare. Dealer-level diagnostics, servicing and repairs with genuine parts. Get a quote.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 [{"@context":"https://schema.org","@type":"AutoRepair","name":"German Auto Tech Midrand","image":"logo.png","telephone":"+27640556478","email":"gemanautotech@gmail.com","foundingDate":"2021-11-23","sameAs":["https://www.facebook.com/p/German-Autotech-100076540871147/"],"address":{"@type":"PostalAddress","streetAddress":"164 Allan Road, Glen Austin","addressLocality":"Midrand","addressRegion":"Gauteng","addressCountry":"ZA"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"07:00","closes":"18:00"}]},
@@ -15,59 +16,115 @@
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#071a3a);--ink:light-dark(#0b1d3d,#eef3fb);--soft:light-dark(#4a5a76,#b5c3da);
 --navy:#0b2d63;--navy2:#071d44;--pale:light-dark(#eef3fa,#0d2650);--line:light-dark(#d9e2ef,#1c3a6b);
---red:#d7262c;--card:light-dark(#ffffff,#0b2350)}
+--red:#d7262c;--card:light-dark(#ffffff,#0b2350);
+--field:light-dark(#76869f,#7d93b8);--err:light-dark(#b3161c,#ff9c9c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Montserrat,Inter,sans-serif;line-height:1.08;margin:0 0 .5em}
 h1{font-size:clamp(32px,4.6vw,52px);font-weight:800}
 h2{font-size:clamp(26px,3.2vw,40px);font-weight:800}
 h3{font-size:19px;font-weight:700}
-p{margin:0 0 1em;max-width:68ch}
+h2,h3{text-wrap:balance}
+@media(min-width:821px){h1{text-wrap:balance}}
+p{margin:0 0 1em;max-width:68ch;text-wrap:pretty}
 a{color:inherit}
 img{max-width:100%;display:block}
 .band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 .lead{font-size:18px;color:var(--soft)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:8px;font:600 16px Inter,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:8px;font:600 16px Inter,sans-serif;text-align:center;text-decoration:none;border:2px solid transparent;cursor:pointer;touch-action:manipulation;transition:background-color .15s,transform .1s}
+.btn:active,.mbar a:active{transform:scale(.97)}
 .btn.red{background:var(--red);color:#fff}
 .btn.red:hover{background:#b81e23}
 .btn.ghost{border-color:currentColor}
-.btn:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #4d8dff;outline-offset:2px}
+.btn.ghost:hover{background:color-mix(in srgb,currentColor 12%,transparent)}
+.btn:focus-visible,button:focus-visible,a:focus-visible,.gal:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #4d8dff;outline-offset:2px}
 svg.i{width:22px;height:22px;flex:none}
+.skip{position:absolute;left:16px;top:-80px;z-index:50;background:#fff;color:#0b2d63;padding:12px 18px;border-radius:0 0 8px 8px;font-weight:600}
+.skip:focus{top:0}
+/* text links that stand on their own line get a comfortable tap area */
+.tap{display:inline-flex;align-items:center;min-height:44px}
 
 /* top strip + nav */
 .strip{background:var(--navy2);color:#cfdaf0;font-size:14px;padding:6px max(5vw,16px)}
 .strip .wrap{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;justify-content:space-between}
 .strip label{display:flex;gap:8px;align-items:center;white-space:nowrap}
-.strip select{font:inherit;font-size:14px;background:transparent;color:#fff;border:1px solid #3a5687;border-radius:6px;padding:4px 8px;min-height:32px}
+.strip select{font:inherit;font-size:14px;background:transparent;color:#fff;border:1px solid #3a5687;border-radius:6px;padding:4px 8px;min-height:36px}
 .strip select option{color:#000}
 nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
 nav .wrap{display:flex;align-items:center;gap:20px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 18px Montserrat,sans-serif;color:var(--ink);white-space:nowrap}
-.brand img{width:42px;height:auto;border-radius:6px;background:#fff}
+.brand img{width:42px;height:auto;flex:none;border-radius:6px;background:#fff}
 .links{display:flex;gap:22px;margin:0 auto;font-weight:500}
-.links a{text-decoration:none;color:var(--soft)}
-.links a:hover{color:var(--ink)}
+.links a{text-decoration:none;color:var(--soft);display:flex;align-items:center;min-height:44px;border-bottom:3px solid transparent;border-top:3px solid transparent}
+.links a:hover,.links a.on{color:var(--ink)}
+.links a.on{border-bottom-color:var(--red)}
 .navr{display:flex;gap:14px;align-items:center;margin-left:auto}
+.navr .btn{white-space:nowrap}
 .navr .tel{font-weight:600;text-decoration:none;white-space:nowrap}
-@media(max-width:1000px){.links{display:none}}
-@media(max-width:640px){.navr .tel{display:none}.navr .btn{padding:0 14px;min-height:44px}}
+.menu{display:none;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--field);border-radius:8px;background:none;color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
+.menu .x{display:none}.menu[aria-expanded=true] .x{display:block}.menu[aria-expanded=true] .bars{display:none}
+/* below this width the links, phone number and button no longer fit on one line */
+@media(max-width:1279px){.menu{display:inline-flex}
+.links{display:none;position:absolute;left:0;right:0;top:100%;margin:0;gap:0;flex-direction:column;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 14px 24px rgba(7,29,68,.18);padding:4px max(5vw,16px) 12px;max-height:calc(100vh - 150px);overflow-y:auto}
+.links.open{display:flex}
+.links a{min-height:48px;font-size:17px;border:0;border-bottom:1px solid var(--line)}
+.links a:last-child{border-bottom:0}
+.links a.on{border-bottom-color:var(--line);font-weight:600}}
+/* phones and tablets have the fixed Call / WhatsApp / Get a quote bar, so the header button isn't needed */
+@media(max-width:820px){.navr .btn{display:none}}
+@media(max-width:640px){.navr .tel{display:none}}
 
 /* hero */
 .hero{background:linear-gradient(180deg,var(--pale),var(--bg));padding-bottom:0}
+.hero.vid{position:relative;isolation:isolate;background:none;color:#fff}
+/* engine video: stays pinned behind the hero and the captions, and follows the scroll (script at the end) */
+.engine{position:relative;isolation:isolate;background:#071d44}
+.stage{position:sticky;top:0;height:100vh;height:100lvh;z-index:-1;overflow:hidden;background:#071d44 url(hero-poster.jpg) 47% 50%/cover}
+.stage .bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:47% 50%}
+.engine .hero{margin-top:-100vh;margin-top:-100lvh}
+.beats{color:#fff;padding-inline:max(5vw,16px);background:linear-gradient(270deg,rgba(7,29,68,.88) 0%,rgba(7,29,68,.7) 36%,rgba(7,29,68,0) 66%)}
+.beat{max-width:1240px;margin:0 auto;min-height:78vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-left:58%}
+.beat h2{margin-bottom:.35em}
+.beat p{font-size:18px;color:#e3ebf8;margin:0}
+.beat .btn{margin-top:22px}
+@media(max-width:820px){.beats{background:none;padding-inline:0}
+.beat{min-height:88vh;justify-content:flex-end;padding:120px max(5vw,16px) 96px;background:linear-gradient(0deg,rgba(7,29,68,0) 0%,rgba(7,29,68,.88) 14%,rgba(7,29,68,.82) 32%,rgba(7,29,68,0) 58%)}}
+.hero.vid::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(7,29,68,.92) 0%,rgba(7,29,68,.78) 45%,rgba(7,29,68,.45) 100%)}
+.hero.vid .lead,.hero.vid .note{color:#d5e0f2}
+.hero.vid .trust{position:relative;margin-inline:calc(-1*max(5vw,16px))}
+@media(max-width:820px){.hero.vid::before{background:rgba(7,29,68,.8)}}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(min-width:821px){.hero.vid{padding-top:clamp(28px,4vw,72px)}.hero h1{font-size:clamp(32px,3.5vw,50px)}.hero .trust{margin-top:clamp(24px,3vw,56px)}}
 .hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0 14px}
 .hero .note{font-size:15px;color:var(--soft)}
-.show{margin:0;background:#fff;border-radius:18px;padding:clamp(12px,2vw,24px);box-shadow:0 24px 50px -24px rgba(7,29,68,.45)}
-.show img{width:100%}
+@media(max-width:520px){.hero .cta .btn{flex:1 1 auto;padding:0 12px;font-size:15px}.offer .btn{align-self:stretch!important}}
+.hero{overflow-x:clip}
+.show{position:relative;aspect-ratio:1600/880;margin:0 calc(-1*clamp(0px,3vw,48px))}
+.show img{position:absolute;height:auto;max-width:none}
+.show .car{position:absolute;inset:0}
+.hero .wrap>:first-child{position:relative;z-index:1}
+/* hero cars: glide in, then the headlights switch on (classes set by the script at the end) */
+.show.wait .car,.show.wait .lamp{opacity:0}
+.show.go .car{animation:glide 1.5s cubic-bezier(.16,.8,.24,1) both}
+.show.go .left{--from:translateX(-20%)}
+.show.go .right{--from:translateX(20%)}
+.show.go .mid{--from:translateY(5%) scale(.86);animation-delay:.35s}
+.show.go .lamp{animation:lamp 1s linear 1.9s both}
+.show.go .left .lamp,.show.go .right .lamp{animation-delay:2.3s}
+@keyframes glide{from{opacity:0;transform:var(--from)}45%{opacity:1}to{opacity:1;transform:none}}
+@keyframes lamp{0%{opacity:0}8%{opacity:.75}16%{opacity:.1}28%{opacity:1;filter:brightness(1.5)}100%{opacity:1;filter:none}}
+@media(max-width:820px){.show{margin:-8px -14px 0}}
 .gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:28px;padding-bottom:8px}
 .gal figure{flex:0 0 clamp(220px,28vw,320px);margin:0;scroll-snap-align:start}
 .gal img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px}
 .gal figcaption{font-size:14px;color:var(--soft);margin-top:6px}
 .galnav{display:flex;gap:10px;margin-top:12px}
 .galnav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
+.galnav button:hover:not(:disabled){border-color:var(--field)}
+.galnav button:disabled{opacity:.4;cursor:default}
 .team{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-bottom:36px}
 .team img{border-radius:14px;width:100%;aspect-ratio:4/3;object-fit:cover}
 @media(max-width:820px){.team{grid-template-columns:minmax(0,1fr)}}
@@ -79,12 +136,13 @@ nav .wrap{display:flex;align-items:center;gap:20px}
 
 /* brands */
 .brands{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:28px}
-.brands article{border:1px solid var(--line);border-radius:12px;padding:20px;background:var(--card);transition:border-color .2s,transform .2s}
-.brands article:hover{border-color:var(--navy);transform:translateY(-3px)}
+.brands article{border:1px solid var(--line);border-radius:12px;padding:20px;background:var(--card)}
 .brands b{display:block;font:800 20px Montserrat,sans-serif;margin-bottom:8px;color:var(--ink)}
 .brands p{font-size:15px;color:var(--soft);margin:0}
 @media(max-width:1000px){.brands{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:480px){.brands{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:481px) and (max-width:1000px){.brands article:last-child{grid-column:1/-1}}
+@media(max-width:480px){.brands{grid-template-columns:minmax(0,1fr);gap:0;border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}
+.brands article{border:0;border-radius:0;padding:14px 18px}.brands article+article{border-top:1px solid var(--line)}.brands b{font-size:18px;margin-bottom:4px}}
 
 /* services */
 .svc{background:var(--pale)}
@@ -94,18 +152,21 @@ nav .wrap{display:flex;align-items:center;gap:20px}
 .grid3 .ic svg{width:26px;height:26px}
 .grid3 p{color:var(--soft);margin:0;font-size:15.5px}
 @media(max-width:900px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.grid3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.grid3{grid-template-columns:minmax(0,1fr);gap:12px}
+.grid3 article{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:14px;padding:18px}
+.grid3 .ic{width:44px;height:44px;margin:0;grid-row:1/3}.grid3 h3{margin-bottom:.3em}}
 
 /* why */
 .why{background:var(--navy);color:#fff}
 .why .lead{color:#c3d0ea}
+@media(min-width:561px){.why .grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .why .grid3 article{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16)}
 .why .grid3 p{color:#d5def0}
 .why .grid3 .ic{background:var(--red)}
 
 /* top strip extras */
 .strip .sl{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
-.strip a{color:#fff;text-decoration:none;display:inline-flex;gap:6px;align-items:center}
+.strip a{min-height:36px;color:#fff;text-decoration:none;display:inline-flex;gap:6px;align-items:center}
 .strip a:hover{text-decoration:underline}
 .strip svg.i{width:16px;height:16px}
 @media(max-width:640px){.strip .hide-s{display:none}}
@@ -115,7 +176,7 @@ nav .wrap{display:flex;align-items:center;gap:20px}
 .offer{border-radius:16px;padding:clamp(22px,3vw,34px);border:2px solid var(--red);background:var(--card);display:flex;flex-direction:column;gap:10px}
 .offer .tag{align-self:flex-start;background:var(--red);color:#fff;font:700 13px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:6px}
 .offer.alt{border-color:var(--navy)}
-.offer.alt .tag{background:var(--navy)}
+.offer.alt .tag{background:var(--navy);box-shadow:0 0 0 1px light-dark(transparent,#7d93b8)}
 .offer p{color:var(--soft);margin:0}
 .offer .btn{align-self:flex-start;margin-top:6px}
 @media(max-width:820px){.offers{grid-template-columns:minmax(0,1fr)}}
@@ -147,15 +208,24 @@ nav .wrap{display:flex;align-items:center;gap:20px}
 .quote .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:start}
 form{background:var(--card);border-radius:16px;padding:clamp(18px,3vw,32px);border:1px solid var(--line);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 form .full{grid-column:1/-1}
-label.f{display:grid;gap:6px;font-weight:600;font-size:15px}
-label.f small{font-weight:400;color:var(--soft)}
-input,select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px;min-height:48px;width:100%}
+.f{display:grid;gap:6px;font-weight:600;font-size:15px}
+.f small{font-weight:400;color:var(--soft)}
+input,select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--field);border-radius:8px;padding:12px;min-height:48px;width:100%}
+::placeholder{color:var(--soft);opacity:1}
+form .f{align-content:start}
+form .star{color:var(--err)}
+.err{color:var(--err);font-size:14px;font-weight:500;display:flex;gap:6px}
+.err:empty{display:none}
+.err::before{content:"!";flex:none;display:grid;place-items:center;width:18px;height:18px;margin-top:2px;border-radius:50%;background:var(--err);color:var(--card);font-weight:700;font-size:12px}
+[aria-invalid=true]{border:2px solid var(--err)}
+@media(max-width:520px){form .btn{width:100%}}
 textarea{min-height:110px;resize:vertical}
 #done{display:none;grid-column:1/-1;background:var(--pale);border-radius:10px;padding:16px}
 #done.on{display:block}
 @media(max-width:820px){.quote .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){form{grid-template-columns:minmax(0,1fr)}}
-.contact li{list-style:none;display:flex;gap:10px;margin-bottom:10px}
+.contact li{list-style:none;display:flex;gap:10px;align-items:center}
+footer .tap{min-height:40px}
 .contact{padding:0;margin:20px 0}
 
 /* footer */
@@ -172,33 +242,37 @@ footer a{color:#fff}
 .mbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--navy2);padding:8px max(8px,env(safe-area-inset-left)) max(8px,env(safe-area-inset-bottom));gap:8px}
 .mbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;border-radius:8px;color:#fff;text-decoration:none;font-size:13px;font-weight:600;background:rgba(255,255,255,.08)}
 .mbar a.q{background:var(--red)}
-@media(max-width:820px){.mbar{display:grid}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.brands article{transition:none}.brands article:hover{transform:none}}
+@media(max-width:820px){.mbar{display:grid}html{scroll-padding-bottom:84px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:active,.mbar a:active{transform:none}.btn{transition:none}}
 </style>
 <!-- Visitor stats (GoatCounter: free, no cookies). Dashboard: https://germanautotech.goatcounter.com -->
 <script data-goatcounter="https://germanautotech.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to the main content</a>
 
 <div class="strip"><div class="wrap">
   <div class="sl">
-    <a class="js-tel" href="tel:+27640556478"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span class="js-show">+27 64 055 6478</span></a>
-    <a class="js-map hide-s" href="https://www.google.com/maps/search/?api=1&amp;query=164%20Allan%20Road%2C%20Glen%20Austin%2C%20Midrand"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span class="js-addr">164 Allan Road, Glen Austin, Midrand</span></a>
+    <a class="js-tel" href="tel:+27640556478"><svg class="i" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span class="js-show">+27 64 055 6478</span></a>
+    <a class="js-map hide-s" href="https://www.google.com/maps/search/?api=1&amp;query=164%20Allan%20Road%2C%20Glen%20Austin%2C%20Midrand"><svg class="i" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span class="js-addr">164 Allan Road, Glen Austin, Midrand</span></a>
     <span class="hide-s">Mon to Fri 07:00 to 18:00 · Closed Sundays</span>
-    <a href="https://www.facebook.com/p/German-Autotech-100076540871147/" aria-label="German Autotech on Facebook"><svg class="i" viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H8v4h2v8h4v-8h3l1-4h-4V8.5c0-.3.2-.5.5-.5z"/></svg>Facebook</a>
+    <a href="https://www.facebook.com/p/German-Autotech-100076540871147/" aria-label="German Autotech on Facebook"><svg class="i" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H8v4h2v8h4v-8h3l1-4h-4V8.5c0-.3.2-.5.5-.5z"/></svg>Facebook</a>
   </div>
   <label for="branch">Your branch
-    <select id="branch"><option value="za">Midrand, South Africa</option><option value="zw">Harare, Zimbabwe</option></select>
+    <select id="branch" autocomplete="off"><option value="za">Midrand, South Africa</option><option value="zw">Harare, Zimbabwe</option></select>
   </label>
 </div></div>
 
-<nav><div class="wrap">
+<nav aria-label="Main"><div class="wrap">
   <a class="brand" href="#top"><img src="logo.png" alt="German Auto Tech shield logo">German Auto Tech</a>
-  <div class="links"><a href="#services">Services</a><a href="#brands">Brands</a><a href="#workshop">Workshop</a><a href="#offers">Offers</a><a href="#why">About</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a></div>
-  <div class="navr"><a class="tel js-tel" href="tel:+27640556478">+27 64 055 6478</a><a class="btn red" href="#quote">Book a Service</a></div>
+  <div class="links" id="menu"><a href="#services">Services</a><a href="#brands">Brands</a><a href="#workshop">Workshop</a><a href="#offers">Offers</a><a href="#why">About</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a></div>
+  <div class="navr"><a class="tel js-tel" href="tel:+27640556478">+27 64 055 6478</a><a class="btn red" href="#quote">Book a Service</a><button class="menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu"><svg class="i bars" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="i x" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>Menu</button></div>
 </div></nav>
 
-<header class="band hero" id="top">
+<main id="main">
+<div class="engine" id="top">
+<div class="stage" aria-hidden="true"><video class="bgv" muted loop playsinline preload="none" tabindex="-1" data-src="hero-scroll.mp4" data-small="hero-scroll-small.mp4"></video></div>
+<header class="band hero vid">
   <div class="wrap">
     <div>
       <h1>Dealership-level care for your German car, without the dealership price tag.</h1>
@@ -209,15 +283,26 @@ footer a{color:#fff}
       </div>
       <p class="note">Broken down or warning light on? WhatsApp us a photo and we'll tell you what it means.</p>
     </div>
-    <figure class="show"><img src="cars.webp" alt="Three German premium sedans side by side" width="560" height="140"></figure>
+    <figure class="show" role="img" aria-label="Silver, blue and white German premium sedans under studio lighting">
+      <img src="cars-floor.webp?v=c199d057" alt="" width="792" height="432" style="left:0.5%;top:1.364%;width:99.0%">
+      <div class="car left"><img src="cars-left.webp?v=0fc63a9c" alt="" width="864" height="620" style="left:0.0%;top:22.273%;width:54.0%"><img class="lamp" src="cars-left-lights.webp?v=46f4c975" alt="" width="948" height="204" style="left:0.25%;top:40.0%;width:59.25%"></div>
+      <div class="car right"><img src="cars-right.webp?v=9f6d3b0c" alt="" width="840" height="616" style="left:47.5%;top:22.727%;width:52.5%"><img class="lamp" src="cars-right-lights.webp?v=87d8ff43" alt="" width="936" height="204" style="left:41.25%;top:40.0%;width:58.5%"></div>
+      <div class="car mid"><img src="cars-mid.webp?v=6f70c84f" alt="" width="1200" height="736" style="left:12.5%;top:14.545%;width:75.0%"><img class="lamp" src="cars-mid-lights.webp?v=57df7509" alt="" width="1276" height="204" style="left:10.75%;top:40.909%;width:79.75%"></div>
+    </figure>
   </div>
   <div class="trust"><div class="wrap">
-    <div><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/></svg>Genuine OEM parts</div>
-    <div><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M7 10h3l2-3 2 5 1-2h2"/></svg>Dealer-grade diagnostics</div>
-    <div><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></svg>1,700+ Facebook followers</div>
-    <div><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 10h8"/></svg>Quotes approved by you</div>
+    <div><svg class="i" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/></svg>Genuine OEM parts</div>
+    <div><svg class="i" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M7 10h3l2-3 2 5 1-2h2"/></svg>Dealer-grade diagnostics</div>
+    <div><svg class="i" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></svg>1,700+ Facebook followers</div>
+    <div><svg class="i" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 10h8"/></svg>Quotes approved by you</div>
   </div></div>
 </header>
+<div class="beats">
+  <section class="beat"><h2>We find the real cause</h2><p>Dealer-grade fault finding with ISTA, Xentry and ODIS, so you don't pay for guesswork.</p></section>
+  <section class="beat"><h2>You approve every cent</h2><p>You get photos or video of the problem and an itemised quote before we start.</p></section>
+  <section class="beat"><h2>We fit genuine parts</h2><p>OEM and genuine parts made for your car. No cheap copies that fail early.</p><a class="btn red" href="#quote">Get a Free Quote</a></section>
+</div>
+</div>
 
 <section class="band" id="brands"><div class="wrap">
   <h2>German car specialists in Midrand and Harare</h2>
@@ -252,13 +337,13 @@ footer a{color:#fff}
   <h2>Inside our workshop</h2>
   <p class="lead">Real work from our own bays: engine rebuilds, timing jobs and fault finding on German cars.</p>
   <div class="gal" id="gal">
-    <figure><img src="engine-bmw.webp" alt="BMW engine on a stand beside the car" loading="lazy"><figcaption>BMW engine out for a full rebuild</figcaption></figure>
-    <figure><img src="rebuild.webp" alt="Technician assembling an engine block" loading="lazy"><figcaption>Precision assembly by our technicians</figcaption></figure>
-    <figure><img src="engine-bay.webp" alt="German Auto Tech technician working in an engine bay" loading="lazy"><figcaption>Hands-on engine work in the bay</figcaption></figure>
-    <figure><img src="engine-stand.webp" alt="Mercedes-Benz engine on a stand in the workshop" loading="lazy"><figcaption>Mercedes-Benz engine repair</figcaption></figure>
-    <figure><img src="workshop.webp" alt="German Auto Tech workshop with cars on lifts being serviced" loading="lazy" style="object-position:93% 50%"><figcaption>Our service bays</figcaption></figure>
-    <figure><img src="mercedes.webp" alt="Mercedes-Benz C-Class with the bonnet open for repairs" loading="lazy"><figcaption>Mercedes-Benz in for repairs</figcaption></figure>
-    <figure><img src="audi-brakes.webp" alt="Technician working on the wheels of a red Audi" loading="lazy"><figcaption>Audi suspension and brake work</figcaption></figure>
+    <figure><img src="gearbox.webp?v=aa1fe287" alt="Gearbox on a transmission jack" loading="lazy"><figcaption>Gearbox out for repair</figcaption></figure>
+    <figure><img src="two-techs.webp?v=cc5da537" alt="Two technicians working on an engine" loading="lazy"><figcaption>Two technicians on one engine</figcaption></figure>
+    <figure><img src="tool-wall.webp?v=5aaf6fb9" alt="Technician at the tool wall in the German Auto Tech workshop" loading="lazy"><figcaption>Our tool room</figcaption></figure>
+    <figure><img src="rebuild.webp?v=7ae1f5e0" alt="Technician assembling an engine block" loading="lazy"><figcaption>Precision assembly by our technicians</figcaption></figure>
+    <figure><img src="tfsi-block.webp?v=895bda5f" alt="1.8 TFSI engine block with the pistons visible" loading="lazy"><figcaption>Audi/VW 1.8 TFSI engine rebuild</figcaption></figure>
+    <figure><img src="engine-bay.webp?v=7989dc2b" alt="German Auto Tech technician working in an engine bay" loading="lazy"><figcaption>Hands-on engine work in the bay</figcaption></figure>
+    <figure><img src="mercedes.webp?v=05a0ba4c" alt="Mercedes-Benz C-Class with the bonnet open for repairs" loading="lazy"><figcaption>Mercedes-Benz in for repairs</figcaption></figure>
   </div>
   <div class="galnav"><button type="button" id="gp" aria-label="Previous photos">&#8592;</button><button type="button" id="gn" aria-label="Next photos">&#8594;</button></div>
 </div></section>
@@ -269,7 +354,7 @@ footer a{color:#fff}
       <h2>Why German car owners choose us over the dealership</h2>
       <p class="lead">Dealer-level skill, honest pricing, and a team that knows German cars inside out.</p>
     </div>
-    <img src="team.webp" alt="The German Auto Tech team in matching uniforms in front of the workshop" loading="lazy">
+    <img src="team.webp?v=cacbcd51" alt="The German Auto Tech team in matching uniforms in front of the workshop" loading="lazy">
   </div>
   <div class="grid3" id="whyGrid"></div>
   <div class="stats">
@@ -285,8 +370,8 @@ footer a{color:#fff}
   <p class="lead">Don't take our word for it. Here's what our customers say.</p>
   <div class="rev">
     <div class="real"><b>Loice C. recommends German Auto Tech</b>&ldquo;Good services guys, you did a good job on my car.&rdquo;<small>Facebook recommendation</small></div>
-    <div class="real"><b>1,700+ followers on Facebook</b>Car owners in South Africa and Zimbabwe follow our page for workshop updates and recent jobs.<small><a href="https://www.facebook.com/p/German-Autotech-100076540871147/">See our Facebook page</a></small></div>
-    <div class="real"><b>Been to us already?</b>Tell other German car owners how it went. It helps more than you think.<small><a href="https://www.facebook.com/p/German-Autotech-100076540871147/">Recommend us on Facebook</a></small></div>
+    <div class="real"><b>1,700+ followers on Facebook</b>Car owners in South Africa and Zimbabwe follow our page for workshop updates and recent jobs.<small><a class="tap" href="https://www.facebook.com/p/German-Autotech-100076540871147/">See our Facebook page</a></small></div>
+    <div class="real"><b>Been to us already?</b>Tell other German car owners how it went. It helps more than you think.<small><a class="tap" href="https://www.facebook.com/p/German-Autotech-100076540871147/">Recommend us on Facebook</a></small></div>
   </div>
 </div></section>
 
@@ -295,7 +380,7 @@ footer a{color:#fff}
   <ol class="steps">
     <li><h3>Tell us about your car</h3><p>Share the make, model, year and registration or VIN, and what's going on.</p></li>
     <li><h3>Get a clear quote</h3><p>We send an itemised estimate with no hidden costs.</p></li>
-    <li><h3>Drop off and drive away confident</h3><p>We fix it right, keep you updated, and back the work with our warranty.</p></li>
+    <li><h3>Drop off and drive away confident</h3><p>We fix it right and keep you updated along the way.</p></li>
   </ol>
   <a class="btn red" href="#quote">Start My Quote</a>
 </div></section>
@@ -305,56 +390,61 @@ footer a{color:#fff}
     <h2>Get your free quote</h2>
     <p class="lead">Fill in the details and your request opens in WhatsApp, ready to send to your nearest branch.</p>
     <ul class="contact">
-      <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>Midrand: +27 64 055 6478</span></li>
-      <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>Harare: +263 785 196 829</span></li>
-      <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>gemanautotech@gmail.com</span></li>
+      <li><svg class="i" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><a class="tap" href="tel:+27640556478">Midrand: +27 64 055 6478</a></li>
+      <li><svg class="i" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><a class="tap" href="tel:+263785196829">Harare: +263 785 196 829</a></li>
+      <li><svg class="i" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><a class="tap" href="mailto:gemanautotech@gmail.com">gemanautotech@gmail.com</a></li>
     </ul>
   </div>
   <form id="qf" novalidate>
-    <label class="f">Your name<input id="q-name" name="name" autocomplete="name" required></label>
-    <label class="f">Phone or WhatsApp number<input id="q-phone" name="phone" type="tel" autocomplete="tel" required></label>
+    <p class="full" style="margin:0;font-size:15px;color:var(--soft)"><span class="star">*</span> We need these to quote you.</p>
+    <div class="f"><label for="q-name">Your name <span class="star" aria-hidden="true">*</span></label><input id="q-name" name="name" autocomplete="name" required aria-describedby="q-name-e"><span class="err" id="q-name-e"></span></div>
+    <div class="f"><label for="q-phone">Phone or WhatsApp number <span class="star" aria-hidden="true">*</span></label><input id="q-phone" name="phone" type="tel" autocomplete="tel" required aria-describedby="q-phone-e"><span class="err" id="q-phone-e"></span></div>
     <label class="f">Branch<select id="q-branch" name="branch"><option value="za">Midrand, South Africa</option><option value="zw">Harare, Zimbabwe</option></select></label>
-    <label class="f">Make, model and year<input id="q-car" name="car" placeholder="e.g. BMW 320i 2019" required></label>
-    <label class="f">VIN or registration <small>Optional. Helps us quote the exact parts faster.</small><input id="q-vin" name="vin"></label>
+    <div class="f"><label for="q-car">Make, model and year <span class="star" aria-hidden="true">*</span></label><input id="q-car" name="car" placeholder="e.g. BMW 320i 2019" required aria-describedby="q-car-e"><span class="err" id="q-car-e"></span></div>
+    <label class="f">VIN or registration<input id="q-vin" name="vin" autocomplete="off" autocapitalize="characters" spellcheck="false"><small>Optional. Helps us quote the exact parts faster.</small></label>
     <label class="f">Service needed<select id="q-svc" name="service">
       <option>Scheduled service</option><option>Warning light or diagnostics</option><option>Mechanical repair</option><option>Gearbox</option><option>Pre-purchase inspection</option><option>Parts only</option></select></label>
     <label class="f full">How did you hear about us?<select id="q-src" name="source">
       <option value="">Choose one</option><option>Google search</option><option>Google Maps</option><option>Facebook</option><option>Instagram or TikTok</option><option>Friend or family</option><option>WhatsApp status or group</option><option>Flyer or banner</option><option>Online directory</option><option>Drove past</option><option>Returning customer</option><option>Other</option></select></label>
-    <label class="f full">Describe the issue<textarea id="q-msg" name="message" placeholder="What's happening? Any noises, warning lights or recent work?"></textarea></label>
+    <label class="f full"><span>Describe the issue <small>(optional)</small></span><textarea id="q-msg" name="message" placeholder="What's happening? Any noises, warning lights or recent work?"></textarea></label>
     <div class="full"><button class="btn red" type="submit">Send My Quote Request</button></div>
-    <div id="done" role="status"><b>Thanks! Your request is ready.</b><p style="margin:6px 0 10px">Tap below to send it to us on WhatsApp.</p><a class="btn red" id="waSend" href="#">Open WhatsApp to send</a></div>
+    <div id="done" role="status"><b>Your request is ready in WhatsApp.</b><p style="margin:6px 0 10px">Press send there and it reaches us. If WhatsApp didn't open, tap below.</p><a class="btn red" id="waSend" href="#">Open WhatsApp</a></div>
   </form>
 </div></section>
+
+</main>
 
 <footer class="band" id="contact"><div class="wrap">
   <div>
     <a class="brand" href="#top" style="color:#fff;margin-bottom:12px"><img src="logo.png" alt="">German Auto Tech</a>
     <p>Professional, reliable, trusted German car specialists.</p>
-    <p>Email: gemanautotech@gmail.com</p>
-    <p><a href="https://www.facebook.com/p/German-Autotech-100076540871147/">Facebook: German Autotech</a></p>
+    <p><a class="tap" href="mailto:gemanautotech@gmail.com">Email: gemanautotech@gmail.com</a></p>
+    <p><a class="tap" href="https://www.facebook.com/p/German-Autotech-100076540871147/">Facebook: German Autotech</a></p>
   </div>
   <div>
     <h3>Midrand, South Africa</h3>
     <p>164 Allan Road, Glen Austin, Midrand</p>
-    <p>Call or WhatsApp +27 64 055 6478</p>
+    <p><a class="tap" href="tel:+27640556478">Call +27 64 055 6478</a></p>
+    <p><a class="tap" href="https://wa.me/27640556478">WhatsApp +27 64 055 6478</a></p>
     <p>Mon to Fri 07:00 to 18:00 · Sun closed</p>
-    <p><a href="https://www.google.com/maps/search/?api=1&query=164%20Allan%20Road%2C%20Glen%20Austin%2C%20Midrand">Open in Google Maps</a></p>
+    <p><a class="tap" href="https://www.google.com/maps/search/?api=1&query=164%20Allan%20Road%2C%20Glen%20Austin%2C%20Midrand">Open in Google Maps</a></p>
   </div>
   <div>
     <h3>Harare, Zimbabwe</h3>
     <p>66b Kilwining Road, Hatfield, Harare</p>
-    <p>Call or WhatsApp +263 785 196 829</p>
+    <p><a class="tap" href="tel:+263785196829">Call +263 785 196 829</a></p>
+    <p><a class="tap" href="https://wa.me/263785196829">WhatsApp +263 785 196 829</a></p>
     <p>Mon to Fri 07:00 to 18:00 · Sun closed</p>
-    <p><a href="https://www.google.com/maps/search/?api=1&query=66b%20Kilwining%20Road%2C%20Hatfield%2C%20Harare">Open in Google Maps</a></p>
+    <p><a class="tap" href="https://www.google.com/maps/search/?api=1&query=66b%20Kilwining%20Road%2C%20Hatfield%2C%20Harare">Open in Google Maps</a></p>
   </div>
 </div>
 <div class="wrap legal">© 2026 German Auto Tech</div>
 </footer>
 
 <div class="mbar">
-  <a class="js-tel" href="tel:+27640556478"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Call</a>
-  <a class="js-wa" href="https://wa.me/27640556478"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/></svg>WhatsApp</a>
-  <a class="q" href="#quote"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/></svg>Get a quote</a>
+  <a class="js-tel" href="tel:+27640556478"><svg class="i" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Call</a>
+  <a class="js-wa" href="https://wa.me/27640556478"><svg class="i" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/></svg>WhatsApp</a>
+  <a class="q" href="#quote"><svg class="i" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/></svg>Get a quote</a>
 </div>
 
 <script>
@@ -373,24 +463,20 @@ const ic={
  gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>',
  susp:'<path d="M12 3v3M12 18v3M8 6h8M8 18h8M9 8l6 2-6 2 6 2-6 2"/>',
  part:'<path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="m3 7 9 5 9-5M12 12v10"/>',
- shield:'<path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/>',
- cam:'<rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8 7l2-3h4l2 3"/>',
  talk:'<path d="M4 5h16v11H8l-4 4z"/><circle cx="9" cy="10.5" r=".6"/><circle cx="12" cy="10.5" r=".6"/><circle cx="15" cy="10.5" r=".6"/>'};
 const svc=[
  ['svc','Servicing',"Minor and major services to the manufacturer's schedule, so your motor plan and warranty stay intact."],
- ['diag','Diagnostics',"Dealer-grade fault finding with ISTA, Xentry and ODIS. We find the real cause, so you don't pay for guesswork."],
+ ['diag','Diagnostics',"Warning lights, electrical faults and full system scans on the same software the dealers use."],
  ['eng','Engine repairs','Timing chains, oil leaks, turbochargers, overheating and full engine rebuilds.'],
  ['gear','Gearbox','DSG, S-Tronic, ZF 8-speed and 7G-Tronic servicing, plus mechatronic and valve body repairs.'],
  ['susp','Suspension and brakes','Air suspension, control arms, shocks and genuine brake pads and discs.'],
  ['part','Genuine spares','OEM and genuine parts sourced for your exact chassis, fitted by us or supplied to you, including delivery to Zimbabwe.']];
 const why=[
- ['shield','Genuine parts only','We fit OEM and genuine parts made for your car. No cheap copies that fail early.'],
- ['cam','You approve every cent','Before we start, you get photos or video of the problem and an itemised quote. Nothing extra without your OK.'],
  ['talk','Talk to your technician','Speak directly to the specialist working on your car, not a call centre.'],
  ['diag','Updates on WhatsApp','We keep you posted on WhatsApp while your car is with us, so you always know where things stand.'],
  ['svc','The bill matches the quote','The price we agree is the price you pay. If we find something new, we ask first.'],
  ['part','Fair advice, no upselling','We tell you what needs fixing now and what can safely wait, so you can plan your spend.']];
-const card=([k,h,p])=>`<article><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ic[k]}</svg></div><h3>${h}</h3><p>${p}</p></article>`;
+const card=([k,h,p])=>`<article><div class="ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ic[k]}</svg></div><h3>${h}</h3><p>${p}</p></article>`;
 document.getElementById('brandGrid').innerHTML=brands.map(([b,p])=>`<article><b>${b}</b><p>${p}</p></article>`).join('');
 document.getElementById('svcGrid').innerHTML=svc.map(card).join('');
 document.getElementById('whyGrid').innerHTML=why.map(card).join('');
@@ -416,7 +502,7 @@ document.addEventListener('click',e=>{
   const a=e.target.closest('a');if(!a)return;
   const br=sel.value==='zw'?'harare':'midrand';
   if(a.href.startsWith('tel:'))track('call-'+br);
-  else if(a.id==='waSend')track('quote-form-sent-'+br);
+  else if(a.id==='waSend')track('quote-form-reopened-'+br);
   else if(a.href.includes('wa.me/'))track('whatsapp-'+br);
   else if(a.href.includes('facebook.com'))track('facebook-link');
   else if(a.href.includes('google.com/maps'))track('directions-'+br);
@@ -439,21 +525,101 @@ sel.addEventListener('change',()=>setBranch(sel.value));
 qb.addEventListener('change',()=>setBranch(qb.value));
 
 const f=document.getElementById('qf');
+const need={'q-name':v=>v?'':'Please enter your name.',
+  'q-phone':v=>v.replace(/\D/g,'').length>=9?'':v?'That number looks too short. Please check it.':'Please enter a number we can reach you on.',
+  'q-car':v=>v?'':'Please enter your car, e.g. BMW 320i 2019.'};
+function check(id){
+  const el=document.getElementById(id),m=need[id](el.value.trim());
+  document.getElementById(id+'-e').textContent=m;
+  if(m)el.setAttribute('aria-invalid','true');else el.removeAttribute('aria-invalid');
+  return !m;
+}
+/* check a field when the visitor leaves it, and clear its error as soon as it is right */
+Object.keys(need).forEach(id=>{const el=document.getElementById(id);
+  el.addEventListener('blur',()=>{if(el.value.trim())check(id)});
+  el.addEventListener('input',()=>{if(el.hasAttribute('aria-invalid'))check(id)})});
 f.addEventListener('submit',e=>{
   e.preventDefault();
   const g=id=>document.getElementById(id).value.trim();
-  const miss=['q-name','q-phone','q-car'].filter(id=>!g(id));
-  if(miss.length){document.getElementById(miss[0]).focus();document.getElementById(miss[0]).setCustomValidity('Please fill this in');document.getElementById(miss[0]).reportValidity();return}
+  const bad=Object.keys(need).filter(id=>!check(id));
+  if(bad.length){document.getElementById('done').classList.remove('on');document.getElementById(bad[0]).focus();return}
   const msg=`Quote request\nName: ${g('q-name')}\nPhone: ${g('q-phone')}\nVehicle: ${g('q-car')}\nVIN/Reg: ${g('q-vin')||'-'}\nService: ${g('q-svc')}\nIssue: ${g('q-msg')||'-'}\nHeard about us: ${g('q-src')||'-'}\n(${ref})`;
-  document.getElementById('waSend').href='https://wa.me/'+B[g('q-branch')].wa+'?text='+encodeURIComponent(msg);
+  const url='https://wa.me/'+B[g('q-branch')].wa+'?text='+encodeURIComponent(msg);
+  document.getElementById('waSend').href=url;
   document.getElementById('done').classList.add('on');
+  window.open(url,'_blank');
+  track('quote-form-sent-'+(g('q-branch')==='zw'?'harare':'midrand'));
 });
-const g=document.getElementById('gal');
-document.getElementById('gp').addEventListener('click',()=>g.scrollBy({left:-g.clientWidth*.8,behavior:'smooth'}));
-document.getElementById('gn').addEventListener('click',()=>g.scrollBy({left:g.clientWidth*.8,behavior:'smooth'}));
-g.tabIndex=0;g.addEventListener('keydown',e=>{if(e.key==='ArrowRight')g.scrollBy({left:200});if(e.key==='ArrowLeft')g.scrollBy({left:-200})});
-f.addEventListener('input',e=>{if(e.target.setCustomValidity)e.target.setCustomValidity('')});
+const g=document.getElementById('gal'),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.getElementById('gp').addEventListener('click',()=>g.scrollBy({left:-g.clientWidth*.8,behavior:calm?'auto':'smooth'}));
+document.getElementById('gn').addEventListener('click',()=>g.scrollBy({left:g.clientWidth*.8,behavior:calm?'auto':'smooth'}));
+g.tabIndex=0;g.setAttribute('role','region');g.setAttribute('aria-label','Workshop photos');g.addEventListener('keydown',e=>{if(e.key==='ArrowRight')g.scrollBy({left:200});if(e.key==='ArrowLeft')g.scrollBy({left:-200})});
+/* a changed form needs a fresh WhatsApp message */
+f.addEventListener('input',()=>document.getElementById('done').classList.remove('on'));
+/* the gallery arrows grey out at each end */
+const gp=document.getElementById('gp'),gn=document.getElementById('gn');
+function ends(){gp.disabled=g.scrollLeft<4;gn.disabled=g.scrollLeft+g.clientWidth>g.scrollWidth-4}
+g.addEventListener('scroll',ends,{passive:true});addEventListener('resize',ends);ends();
+/* phone and tablet menu */
+const mb=document.getElementById('menuBtn'),menu=document.getElementById('menu');
+function openMenu(o){mb.setAttribute('aria-expanded',o);menu.classList.toggle('open',o)}
+mb.addEventListener('click',()=>openMenu(mb.getAttribute('aria-expanded')!=='true'));
+menu.addEventListener('click',e=>{if(e.target.closest('a'))openMenu(false)});
+document.addEventListener('click',e=>{if(!e.target.closest('nav'))openMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('open')){openMenu(false);mb.focus()}});
+/* underline the menu item for the section on screen */
+if('IntersectionObserver' in window){
+  const links=[...menu.querySelectorAll('a')],seen=new Set();let end=false;
+  const mark=()=>links.forEach(a=>{const id=a.hash.slice(1),on=end?id==='contact':seen.has(id);a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
+  const o=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target.id):seen.delete(e.target.id));mark()},{rootMargin:'-40% 0px -59% 0px'});
+  /* the footer is short, so it counts as current once the page end shows */
+  new IntersectionObserver(es=>{end=es[0].isIntersecting;mark()}).observe(document.querySelector('.legal'));
+  document.querySelectorAll('main section[id]').forEach(x=>o.observe(x));
 }
+}
+</script>
+<script>
+/* engine video: loops at the top of the page; once the visitor scrolls it follows the scroll, forward and backward.
+   The file holds the clip forward and then reversed, so it loops without a jump, and the scroll
+   can carry on from whatever frame was showing: the whole hero moves it by half the file, wrapping at the end. */
+(function(){var box=document.querySelector('.engine'),v=box&&box.querySelector('.bgv');if(!v)return;
+var c=navigator.connection||{};
+if(matchMedia('(prefers-reduced-motion: reduce)').matches||c.saveData||/(^|-)2g$/.test(c.effectiveType||''))return;
+var cur=0,start=0,last=0,raf=0,scrubbing=false,FRAME=1/24;
+function room(){return Math.max(1,box.offsetHeight-innerHeight)}
+function pos(){return Math.min(1,Math.max(0,-box.getBoundingClientRect().top/room()))}
+function idle(){return box.getBoundingClientRect().top>=-8}
+function wake(){if(!raf&&v.duration){last=performance.now();raf=requestAnimationFrame(tick)}}
+function tick(now){raf=0;
+  var half=v.duration/2;
+  if(idle()){scrubbing=false;if(v.paused)v.play().catch(function(){});return}
+  if(!scrubbing){scrubbing=true;v.pause();cur=start=v.currentTime}
+  var goal=start+pos()*half,gap=goal-cur;
+  cur=Math.abs(gap)<FRAME/4?goal:cur+gap*(1-Math.exp(-Math.min(100,now-last)/110));last=now;
+  var t=cur%v.duration,behind=Math.abs(v.currentTime-t)>FRAME/2;
+  if(behind&&!v.seeking)v.currentTime=t;
+  if(cur!==goal||behind)raf=requestAnimationFrame(tick)}
+function go(){var url=innerWidth<=820?v.dataset.small:v.dataset.src;
+  v.addEventListener('loadedmetadata',function(){
+    addEventListener('scroll',wake,{passive:true});addEventListener('resize',wake);
+    /* a muted play first, so that iPhones draw frames when we seek */
+    v.play().catch(function(){}).then(wake)},{once:true});
+  /* the whole file in memory makes every seek instant */
+  fetch(url).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){v.src=URL.createObjectURL(b)}).catch(function(){v.src=url})}
+if(document.readyState==='complete')go();else addEventListener('load',go);
+})();
+</script>
+<script>
+/* hero cars: play once, when the images are ready and the cars are on screen */
+(function(){var s=document.querySelector('.show');
+if(!s||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+s.classList.add('wait');
+var ready=Promise.all([].map.call(s.querySelectorAll('img'),function(i){return i.decode().catch(function(){})}));
+var limit=new Promise(function(r){setTimeout(r,5000)});
+Promise.race([ready,limit]).then(function(){
+var o=new IntersectionObserver(function(e){if(!e.some(function(x){return x.isIntersecting}))return;
+o.disconnect();s.classList.remove('wait');s.classList.add('go')},{threshold:.6,rootMargin:'0px 0px -70px'});o.observe(s)});
+})();
 </script>
 </body>
 </html>
